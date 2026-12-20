@@ -7,10 +7,10 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { CORE_TAG, MAKEHUMAN, planArchives } from './index.js';
-import { modelReferences } from './links.js';
-import { packKey, packTitle, readManifests } from './packs.js';
-import { textureRoles } from './roles.js';
+import { CORE_TAG, MAKEHUMAN, planArchives } from '../../src/plan/index.js';
+import { modelReferences } from '../../src/plan/links.js';
+import { packKey, packTitle, readManifests } from '../../src/plan/packs.js';
+import { textureRoles } from '../../src/plan/roles.js';
 
 
 // The roles of the types these tests use, as the backend allows them.

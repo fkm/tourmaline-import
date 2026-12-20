@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { confirmNid, indexLegacy, legacyCandidates, suggestCandidate } from './legacy.js';
+import { confirmNid, indexLegacy, legacyCandidates, suggestCandidate } from '../../src/plan/legacy.js';
 
 
 const entry = (title, type, files) => ({ title, type, files: Object.fromEntries(Object.entries(files).map(([role, name]) => [role, `http://files.makehumancommunity.org/x/${name}`])) });

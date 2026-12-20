@@ -8,10 +8,10 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { emptyState } from '../compare.js';
-import { defaultName, mirrorFiles, openMirror } from './mirror.js';
-import { authorKeyOf, descriptionOf, fillAsset, legacyType, planLegacy, roleOf } from './plan.js';
-import { buildLegacyReport, renderLegacySummary } from './report.js';
+import { emptyState } from '../../src/compare.js';
+import { defaultName, mirrorFiles, openMirror } from '../../src/legacy/mirror.js';
+import { authorKeyOf, descriptionOf, fillAsset, legacyType, planLegacy, roleOf } from '../../src/legacy/plan.js';
+import { buildLegacyReport, renderLegacySummary } from '../../src/legacy/report.js';
 
 
 // The roles of the types these tests use, as the backend allows them.

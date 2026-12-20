@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { LEGACY_REPORT_VERSION } from '../legacy/report.js';
-import { REPORT_VERSION } from '../report.js';
-import { renderDecisions, renderGaps } from './render.js';
+import { LEGACY_REPORT_VERSION } from '../../src/legacy/report.js';
+import { REPORT_VERSION } from '../../src/report.js';
+import { renderDecisions, renderGaps } from '../../src/lists/render.js';
 
 
 const warning = (kind, extra) => ({ kind, subject: 's', detail: 'd', ...extra });

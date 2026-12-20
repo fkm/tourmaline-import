@@ -21,11 +21,12 @@ src/
 │                 report.js (LEGACY_REPORT_VERSION)
 └── lists/
     └── render.js   gaps.md and decisions.md (pure)
+tests/              vitest, mirroring src/ (`<module>.test.js`); not published
 docs/               import, interface, source-data, and the generated gaps
                     and decisions
 ```
 
-Tests sit beside their modules (`*.test.js`) and are not published. Exports:
+Exports:
 `./*.js`, `./plan/*.js`, `./legacy/*.js` and `./lists/*.js`; a file outside
 these patterns is not importable.
 

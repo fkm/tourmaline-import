@@ -8,7 +8,7 @@ import { crc32, deflateRawSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { checkName, extract, extractOnce, LIMITS, pruneExtracted, ZipRejected } from './unzip.js';
+import { checkName, extract, extractOnce, LIMITS, pruneExtracted, ZipRejected } from '../src/unzip.js';
 
 
 // Writes a zip byte by byte, so a test can craft what no zip library would:
