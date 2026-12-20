@@ -18,8 +18,8 @@ The archives come from the MakeHuman 2 community repository,
 `Makehuman-2/MH2_Creator_Portal`. Its README calls it "a community asset
 repository for future uploading and sharing of Makehuman 2 Content", with
 moderation. New assets are maintained there and Tourmaline mirrors it
-([overview.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/overview.md#a-mirror-not-a-competitor)). Syncing it is open
-([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md#for-the-community-and-maintainer)).
+(`docs/overview.md` in tourmaline-devops). Syncing it is open
+([open-questions.md](open-questions.md#for-the-community-and-maintainer)).
 
 ## The archives
 
@@ -51,7 +51,7 @@ Catalog and release disagree:
   (`hm08_litspheres_CC0.zip` for `hm08-litspheres_CC0.zip`).
 * Some zips in the releases have never been in a catalog.
 * The sync takes them all through a hand-kept mapping and asks the
-  maintainers ([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md),
+  maintainers ([open-questions.md](open-questions.md),
   [import.md](import.md#mapping)).
 
 The 102 zips:
@@ -90,12 +90,12 @@ Across the 27 pairs analysed:
   updated to pbr".
 
 Both copies are kept, as two file sets on one asset
-([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#file-formats)): a MakeHuman 1 user needs the
+(`docs/domain-model.md` in tourmaline-devops): a MakeHuman 1 user needs the
 first, a MakeHuman 2 user the second, and neither is better for everyone.
 
 ### Packs
 
-The packs become sets ([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#sets)). The data does
+The packs become sets (`docs/domain-model.md` in tourmaline-devops). The data does
 not tell the two kinds apart:
 
 * **Kits**: one author, mixed types, made to be used together. Examples:
@@ -193,7 +193,7 @@ may say otherwise: the CC0 pole pose pack lists 4 of its entries as CC-BY.
 
 * The sync takes an asset's license from its manifest entry, else from its
   archive, never from `assets.json`.
-* It takes CC0 and CC-BY assets only ([overview.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/overview.md#scope)).
+* It takes CC0 and CC-BY assets only (`docs/overview.md` in tourmaline-devops).
 * A set is kept while it holds an asset that is kept, whatever license its
   pack's name or README states. The README of `hm08-Grins_Vader_pk_cc-by` calls
   it "AGPL as per license" and "also CC-by", and all 12 of its entries are
@@ -265,12 +265,11 @@ Resolved against the whole archive:
 * **About 2350 assets of `assets.json`.** 993 of its 3340 CC0 and CC-BY assets
   are in the archives. The rest are not in the catalog. They are
   still on the legacy server and in `assets.json`. The legacy import adds them
-  from a local download, not `verified` ([import.md](import.md#adding),
-  fkm/jasper-pilot#429).
+  from a local download, not `verified` ([import.md](import.md#adding)).
 * **The Blender node setups.** Two manifests list 7 of them by `nid`, but no
   `.blend` file is in the archives.
 * **MakeHuman's base meshes and default skeleton.** They come with MakeHuman.
-  The viewer ships its own base mesh ([pages.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/pages.md#viewer)).
+  The viewer ships its own base mesh (`docs/pages.md` in tourmaline-devops).
 
 ## Not synced
 
@@ -278,8 +277,8 @@ Sources that were looked at and are not part of the sync, with the reason:
 
 | Source | Why not |
 |---|---|
-| `MH2_Asset_Repository_AGPL` (release `AGPL`) | Not asked for, and whether its assets are AGPL is open ([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md)). Its manifests list its entries as CC0 or CC-BY. |
-| `MH2_Creator_Portal` (`manifest.json`) | Later work (fkm/jasper-pilot#344). Its catalog has the same shape, so it would be one more source. |
+| `MH2_Asset_Repository_AGPL` (release `AGPL`) | Not asked for, and whether its assets are AGPL is open ([open-questions.md](open-questions.md)). Its manifests list its entries as CC0 or CC-BY. |
+| `MH2_Creator_Portal` (`manifest.json`) | Later work. Its catalog has the same shape, so it would be one more source. |
 | The demo archive (`MH2_Asset_Repository_General`, release `Assets`, `asset_repo_demos.zip`) | Dropped. It holds the authors' renders and thumbnails, named `<nid>_<name>`. Its pictures can be tied to the archives' assets only through `assets.json`, and its `pack_extra/` only by name, which pairs wrongly. It also fixed only part of the missing pictures. To be taken up again if the maintainers provide a mapping. |
 
 ## `assets.json`: a mapping
@@ -299,8 +298,7 @@ sync never downloads it; it is a local file.
 The sync takes only the `nid`. It keeps an asset's identity, joins the two
 copies of a pack where their names differ, and lets the legacy-only assets be
 taken over later. The other fields are for the legacy import to fill in where
-the archives leave a field empty ([import.md](import.md#filling),
-fkm/jasper-pilot#428), so a pure mirror stays possible.
+the archives leave a field empty ([import.md](import.md#filling)), so a pure mirror stays possible.
 
 ### Matching
 
@@ -344,7 +342,7 @@ has one. There are 41 distinct values, none shared between types:
 * Some values repeat a type (`Hair`, `Eyebrows`, `Teeth`). The legacy import
   brings them in as tags ([import.md](import.md#filling)).
 * How to reorganise them is for the community
-  ([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md)).
+  ([open-questions.md](open-questions.md)).
 
 ### Compatibility
 
@@ -352,7 +350,7 @@ The values are `1.0.x` (6), `1.1.x` (2074) and `1.2.x` (242), MakeHuman 1.x
 versions. They are missing for all materials, proxies and expressions. They
 describe the files the old repository held, which are the MakeHuman 1 copy at
 best. The filterable compatibility is therefore the file formats an asset has
-([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#file-formats)). The label is shown on the
+(`docs/domain-model.md` in tourmaline-devops). The label is shown on the
 detail page only.
 
 ### Materials
@@ -377,7 +375,7 @@ detail page only.
   angle brackets are text (`<<Tip>>`, `<path to folder>`).
 * **Duplicate titles.** 12 pairs share type and title. Anything that derives a
   folder or file name from the title needs more than the title.
-* **Duplicate UUIDs.** 5 UUIDs are declared by more than one asset (fkm/jasper-pilot#481). Viking's `PantsViking` names
+* **Duplicate UUIDs.** 5 UUIDs are declared by more than one asset. Viking's `PantsViking` names
   `f1ea1784-35f2-41e9-ae8f-e9f2bafcbb60`, declared by the Pants Viking
   `.mhclo` (`nid:2618`) and by the legacy copy of "Eye light blue, small pupil"
   (`nid:2620`). Both are verified, so Viking links neither

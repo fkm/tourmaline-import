@@ -16,8 +16,8 @@ import { lower } from './roles.js';
 // Checks the fitting files (.mhclo, .proxy) without a database: every base
 // vertex they name has to exist in their base mesh, and they need one vertex
 // line per vertex of their OBJ. A file that fails is a warning in the report,
-// never a reason to leave it out: the archive is the source of truth. From
-// fkm/jasper-pilot#411, whose hair named vertices past hm08's last.
+// never a reason to leave it out: the archive is the source of truth. Hair
+// that named vertices past hm08's last prompted it.
 
 // Vertices per base mesh, helpers included. Others are not checked.
 export const BASE_MESH_VERTICES = { hm08: 19158 };

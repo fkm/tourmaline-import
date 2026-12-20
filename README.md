@@ -1,6 +1,6 @@
 # tourmaline-import
 
-The code that keeps [Tourmaline](https://github.com/fkm/tourmaline-devops)'s
+The code that keeps Tourmaline's
 catalog current with the official MakeHuman 2 archives, and that adds what only
 the legacy server has. It plans, compares and reports; reading and writing the
 database is left to the application that uses it. A library, not a program:

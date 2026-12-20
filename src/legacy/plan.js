@@ -19,15 +19,14 @@ import { mirrorFiles } from './mirror.js';
 // |_____\___|\__, |\__,_|\___|\__, | |_|   |_|\__,_|_| |_|
 //            |___/            |___/
 //
-// What the legacy import adds to the catalog (docs/import.md,
-// "Legacy import"): the empty fields of the assets with a
-// nid, filled from their assets.json entry (fkm/jasper-pilot#428), and the
-// entries no asset has yet, as assets of their own that are not verified
-// (fkm/jasper-pilot#429). It only adds where nothing is there: that includes
+// What the legacy import adds to the catalog (docs/import.md, "Legacy
+// import"): the empty fields of the assets with a nid, filled from their
+// assets.json entry, and the entries no asset has yet, as assets of their own
+// that are not verified. It only adds where nothing is there: that includes
 // the UUIDs of the legacy fitting files and the USES of the legacy models,
-// which are empty until it fills them (fkm/jasper-pilot#454). An asset the
-// sync has taken over is verified and the sync's: it is left alone. Its rows
-// have the sync's shape, so sync/apply.js writes them.
+// which are empty until it fills them. An asset the sync has taken over is
+// verified and the sync's: it is left alone. Its rows have the sync's shape,
+// so sync/apply.js writes them.
 
 const LICENSES = { 'CC0': 'CC0', 'CC-BY': 'CC_BY' };
 

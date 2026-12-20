@@ -42,7 +42,7 @@ describe('checkFitting', () => {
 		expect(checkFitting(fitting(['1', '2']), obj(2))).toEqual([]);
 	});
 
-	it('names references past the base mesh, as in fkm/jasper-pilot#411', () => {
+	it('names references past the base mesh', () => {
 		expect(checkFitting(fitting(['19157', '19158 19555 3 0.3 0.3 0.4 0 0 0']), obj(2))).toEqual(['2 vertex references lie outside hm08\'s 19158 vertices (up to 19555)']);
 	});
 
