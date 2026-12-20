@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { applyMoves, compareEntities, compareStates, diffFiles, emptyState, findMoves, mergeSnapshot, sameSnapshot, stateOfPlan } from './compare.js';
+import { applyMoves, compareEntities, compareStates, diffFiles, emptyState, findMoves, mergeSnapshot, sameSnapshot, stateOfPlan } from '../src/compare.js';
 
 
 const file = (path, hash = 'h1', rest = {}) => ({ path, name: path.split('/').pop(), role: 'obj', format: 'MH2', hash, ...rest });

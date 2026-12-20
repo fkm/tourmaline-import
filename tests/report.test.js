@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { diffFiles } from './compare.js';
-import { buildReport, classify, describeRow, renderLegacyQuestions, renderSummary, stateWarnings } from './report.js';
+import { diffFiles } from '../src/compare.js';
+import { buildReport, classify, describeRow, renderLegacyQuestions, renderSummary, stateWarnings } from '../src/report.js';
 
 
 const file = (path, hash = 'h1') => ({ path, name: path.split('/').pop(), role: 'obj', format: 'MH2', hash });

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { checkFitting, objVertices, readFitting } from './fitting.js';
+import { checkFitting, objVertices, readFitting } from '../../src/plan/fitting.js';
 
 
 const fitting = (lines, header = 'basemesh hm08\nobj_file hair.obj\n') => `# a comment\nuuid 1234\n${header}x_scale 5399 11998 1.3980\nverts 0\n${lines.join('\n')}\n`;

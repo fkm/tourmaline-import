@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // Local Dependencies
-import { allowedUrl, cachePath, download, matchRelease, parseCatalog, parseRelease, pruneCache, readSources, request } from './sources.js';
+import { allowedUrl, cachePath, download, matchRelease, parseCatalog, parseRelease, pruneCache, readSources, request } from '../src/sources.js';
 
 
 const ARCHIVE = { name: 'CC0', license: 'CC0', repo: 'Owner/Repo', tag: 'CC0' };
