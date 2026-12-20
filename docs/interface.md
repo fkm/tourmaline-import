@@ -3,8 +3,8 @@
 What this package and the application that uses it agree on. The package
 plans, compares and reports; it reads files and talks to GitHub, and nothing
 else. Reading and writing the database and the bucket is the caller's, which
-for Tourmaline is [tourmaline-backend](https://github.com/fkm/tourmaline-backend/tree/master/scripts)
-(`database.js`, `apply.js` and the entry scripts). The package imports
+for Tourmaline is tourmaline-backend
+(`scripts/`: `database.js`, `apply.js` and the entry scripts). The package imports
 nothing from the caller: what it needs comes in as arguments.
 
 ## Flow

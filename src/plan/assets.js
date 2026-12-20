@@ -20,7 +20,7 @@ import { FOLDER_MAINS, LICENSES, SINGLE_MAINS, fileNameOf, fileRoles, guessType,
 // license, title, author and files. Everything comes from the packs: their
 // layout and manifests, the archive's license. assets.json gives the `nid`
 // alone (see legacy.js); its other fields are for a later step to fill in
-// where the archives leave them empty (fkm/jasper-pilot#428).
+// where the archives leave them empty.
 
 export const MAKEHUMAN = 'makehuman';
 export const CORE_TAG = 'MakeHuman core';
@@ -232,7 +232,7 @@ export function planAsset(group, { legacy, rolesFor, withheld, report, authors }
 	}
 
 	// What the archives did not give, made up so the asset has a title and an
-	// author: the legacy import may replace these (fkm/jasper-pilot#428).
+	// author: the legacy import may replace these.
 	let placeholders = [];
 
 	if (!recordTitle) {

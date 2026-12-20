@@ -10,7 +10,7 @@ an apply that applies one report as a whole.
 
 The sync runs first, the legacy import after it. The catalog is a mirror of
 the archives ([source-data.md](source-data.md),
-[overview.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/overview.md#a-mirror-not-a-competitor)). The archives keep
+`docs/overview.md` in tourmaline-devops). The archives keep
 changing, so the sync is run again from time to time and replaces more of
 what came from the legacy server each time. These scripts are the only way
 into the catalog. The sources the sync does not read are in
@@ -18,12 +18,12 @@ into the catalog. The sources the sync does not read are in
 
 The planning, comparing and reporting code is this package (`src/`); the
 scripts that read and write Memgraph and the bucket are in
-[tourmaline-backend](https://github.com/fkm/tourmaline-backend/tree/master/scripts).
+`scripts/` in tourmaline-backend.
 The contract between them is [interface.md](interface.md).
 
 The sections up to [Roles](#roles) describe the sync. The legacy import has
 its own at the end. Keys, write order and merge rules in code:
-[the backend's database.md](https://github.com/fkm/tourmaline-backend/blob/master/docs/database.md#sync-scripts).
+`docs/database.md` in tourmaline-backend, section "Sync scripts".
 
 ## Review flow
 
@@ -62,9 +62,7 @@ mutations only the scripts use, the opposite of a read-only catalog.
 
 The scripts write to Memgraph and the bucket directly. Run them by hand
 against the local deployment first, and against an environment only once a
-local run looks right. The cluster databases are reached through a
-`kubectl port-forward`, RustFS through its public host
-([README](https://github.com/fkm/tourmaline-devops/blob/master/README.md#import)).
+local run looks right.
 
 ### Safety
 
@@ -94,7 +92,7 @@ local run looks right. The cluster databases are reached through a
   with room: the largest pack has 904 entries and inflates to 789 MB, the
   largest file is 30 MB, the highest ratio 176 (a mostly empty picture).
 * **Every file the sync would store is checked first**, as an upload is
-  ([files.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/files.md#validation)). A failing file is left out and listed,
+  (`docs/files.md` in tourmaline-devops). A failing file is left out and listed,
   so it does not fail every apply. Bytes already stored passed when they were
   stored and are not checked again.
 * **A changed zip is known by its SHA-256**, which GitHub's release listing
@@ -103,7 +101,7 @@ local run looks right. The cluster databases are reached through a
 ### Mapping
 
 What the archives cannot say themselves lives in the backend's tracked file
-[`scripts/sync/mapping.json`](https://github.com/fkm/tourmaline-backend/blob/master/scripts/sync/mapping.json), each entry with its reason. It wins over what
+`scripts/sync/mapping.json` in tourmaline-backend, each entry with its reason. It wins over what
 the scripts derive:
 
 * **Renamed packs.** A catalog URL whose zip the release lacks, with the zip
@@ -122,7 +120,7 @@ the scripts derive:
 
 An entry that upstream has made unneeded (a URL was fixed, a zip listed) is
 noted, so the file can be cleaned up. The maintainers are asked about all of
-these ([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md)).
+these ([open-questions.md](open-questions.md)).
 
 ### Legacy matches
 
@@ -169,7 +167,7 @@ replacing their files with the word `sorry`. The CC-BY archive's
 `legacy-costume_pack` and `legacy-Accessories_pack` hold copies of them: 14
 with the `sorry` files and intact meshes and textures, 8 intact.
 
-Until the maintainers answer ([open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md)), the
+Until the maintainers answer ([open-questions.md](open-questions.md)), the
 sync leaves out:
 
 * everything by this author, as it did their six intact skins;
@@ -237,7 +235,7 @@ must survive every sync.
 A fresh environment is `sync-check` against an empty database, then
 `sync-apply`. Accounts are not part of the catalog: an environment deleted
 and deployed again loses them, and the administrator is set up by hand
-([README](https://github.com/fkm/tourmaline-devops/blob/master/README.md#a-fresh-environment)).
+(the README of tourmaline-devops, section "A fresh environment").
 
 ### Staging
 
@@ -270,7 +268,7 @@ catalog cannot rehearse what production gets.
    they leave empty. Only CC0 and CC-BY assets come in
    ([source-data.md](source-data.md#licenses)).
 2. **Files**, with roles and a format ([Roles](#roles)). Each is validated,
-   hashed and stored under the asset ([files.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/files.md#validation)).
+   hashed and stored under the asset (`docs/files.md` in tourmaline-devops).
 3. **Authors**, one per author name, trimmed.
    * A combined name (`core-assets, MargaretToigo`) is not an author. The
      asset goes to the first name. The materials of the others come from the
@@ -282,7 +280,7 @@ catalog cannot rehearse what production gets.
      which the legacy import may replace.
    * The scripts do not create the MakeHuman author. The backend creates it at
      every startup, with a fixed id, so every environment has the same one
-     before any sync ([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#core-assets)).
+     before any sync (`docs/domain-model.md` in tourmaline-devops).
 4. **Sets**, one per distinct pack, twins merged
    ([source-data.md](source-data.md#twins)), as long as it holds an asset
    that is kept.
@@ -295,16 +293,16 @@ catalog cannot rehearse what production gets.
      loose to read an author from.
    * Synced sets have no tags: the archives give them none.
    * The scripts never touch a user set
-     ([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#sets)).
+     (`docs/domain-model.md` in tourmaline-devops).
 5. **Links**, in passes after all assets exist, so the order of the packs does
    not matter:
    * `BELONGS_TO` for materials, from the folder the material lies in;
    * `USES` for models, with target weights and the list of unresolved names
-     ([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#assembly)), resolved against the whole
+     (`docs/domain-model.md` in tourmaline-devops), resolved against the whole
      catalog ([Resolving models](#resolving-models));
    * the `MakeHuman core` tag on the assets by `core-assets` and
      `MakeHuman Community` in the system packs
-     ([domain-model.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/domain-model.md#core-assets)). It is their only tag,
+     (`docs/domain-model.md` in tourmaline-devops). It is their only tag,
      since `assets.json` gives them no category.
 6. **Fitting files** are checked without a database. Every base vertex a
    `.mhclo` or `.proxy` names has to lie within its base mesh (hm08: 19158),
@@ -334,7 +332,7 @@ The archives list files, not roles
 `ao`, `metalrough`, `emissive`, `texture` and `image` are new roles (roles
 are short lowercase words, hence `metalrough` for MakeHuman 2's packed
 metallic-roughness map). The other names are those of the phase 1 import, so
-the viewer and the role table in [files.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/files.md#roles-per-type) carry
+the viewer and the role table in `docs/files.md` in tourmaline-devops carry
 on. A file of no known kind is left out and listed.
 
 ## Legacy import
@@ -448,7 +446,7 @@ when all of these hold:
     blue" (a copy of "Hero gem").
 * **Its main file passes validation.** The legacy server holds all-zero,
   empty and mislabelled files (ten "wesnoth" clothes of zeros, a beard whose `.mhclo` is an FBX file). See
-  [open-questions.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/open-questions.md), "Unusable assets".
+  [open-questions.md](open-questions.md), "Unusable assets".
 
 What the new asset gets:
 
@@ -459,7 +457,7 @@ What the new asset gets:
   makes it that type, anything else stays `clothes`.
 * **Files:** from the download, with the roles the entry names them by
   (`render`, `thumb`, `diffuse`, `normals`, …). They pass the same validation
-  as an upload ([files.md](https://github.com/fkm/tourmaline-devops/blob/master/docs/files.md#validation)); a file that fails is left
+  as an upload (`docs/files.md` in tourmaline-devops); a file that fails is left
   out and listed.
 * **Sets:** none, since `assets.json` has none.
 * **Models** get their `USES` links and their unresolved names like a synced
@@ -536,7 +534,7 @@ ambiguous references.
 Two files in this folder say where the catalog falls short of the sources.
 `npm run lists` writes both from one `sync-check` and one `legacy-check`
 report of production. They are never edited by hand, so each says which
-reports it comes from ([README](https://github.com/fkm/tourmaline-devops/blob/master/README.md#lists)).
+reports it comes from (the README of tourmaline-devops, section "Lists").
 
 * [gaps.md](gaps.md): what is still open, grouped by cause, to plan the next
   fixes. It lists an incomplete download, open legacy matches, assets taken

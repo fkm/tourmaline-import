@@ -3,9 +3,7 @@
 `@fkm/tourmaline-import`: plans, compares and reports the sync of Tourmaline's
 catalog with the official archives, and the legacy import. Raw ESM with no
 build step: `exports` points straight at `src/`, and the package is published
-to GitHub Packages. Ecosystem conventions are in
-`jasper-pilot/docs/conventions.md`; the backend that uses it is
-`tourmaline-backend`.
+to GitHub Packages. The backend that uses it is `tourmaline-backend`.
 
 ## Layout
 
@@ -22,8 +20,8 @@ src/
 └── lists/
     └── render.js   gaps.md and decisions.md (pure)
 tests/              vitest, mirroring src/ (`<module>.test.js`); not published
-docs/               import, interface, source-data, and the generated gaps
-                    and decisions
+docs/               import, interface, source-data, open questions, and the
+                    generated gaps and decisions
 ```
 
 Exports:
@@ -48,24 +46,23 @@ these patterns is not importable.
 * **No database.** Nothing here needs Memgraph; the Cypher is the backend's.
 * **Decisions go into the caller's `mapping.json`, never into code**, each with
   its reason. Open questions for the community go into
-  tourmaline-devops `docs/open-questions.md`, not decided here.
+  `docs/open-questions.md`, not decided here.
 * A change to a report's shape or meaning raises `REPORT_VERSION` or
   `LEGACY_REPORT_VERSION`.
 * `docs/gaps.md` and `docs/decisions.md` are written by the backend's
   `npm run lists`, never by hand.
-* **Releases:** Conventional Commits drive semantic-release. When the `Release`
-  workflow is started: `jasper-pilot/CLAUDE.md` › Deployments. The backend
-  bumps the dependency afterwards.
+* **Releases:** Conventional Commits drive semantic-release. The backend bumps
+  the dependency afterwards.
 
 ## Verification
 
 ```sh
 npm ci --ignore-scripts
-find src -name '*.js' -exec node --check {} \;
+find src tests -name '*.js' -exec node --check {} \;
 npm run lint
 npm test
 ```
 
 Planner changes: compare the plan of all packs before and after (it is
-deterministic), and say what changed. Run the backend's checks too, linked as
-in `jasper-pilot/docs/guides/change-library.md` › Developing side by side.
+deterministic), and say what changed. Run the backend's checks too, with this
+package linked into it.
