@@ -1,0 +1,15 @@
+name: Release
+on: workflow_dispatch
+
+jobs:
+  release:
+    permissions:
+      contents: write        # push version commit + tag, create GitHub release
+      packages: write        # publish to GitHub Packages
+      issues: write          # semantic-release comments on released issues
+      pull-requests: write   # ...and PRs
+    uses: fkm/jasper-pilot/.github/workflows/release.yml@master
+    with:
+      library: true
+    secrets:
+      BWS_ACCESS_TOKEN: ${{ secrets.BWS_ACCESS_TOKEN }}

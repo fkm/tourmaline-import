@@ -1,0 +1,47 @@
+{
+  "name": "@fkm/tourmaline-import",
+  "description": "Keeps the Tourmaline catalog current with the official MakeHuman 2 archives, and adds what only the legacy server has.",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "author": "Florian Mäder",
+  "license": "MIT",
+  "files": [
+    "src",
+    "!src/**/*.test.js"
+  ],
+  "exports": {
+    "./plan/*.js": {
+      "import": "./src/plan/*.js"
+    },
+    "./legacy/*.js": {
+      "import": "./src/legacy/*.js"
+    },
+    "./lists/*.js": {
+      "import": "./src/lists/*.js"
+    },
+    "./*.js": {
+      "import": "./src/*.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fkm/tourmaline-import.git"
+  },
+  "dependencies": {
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@fkm/jasper-tooling": "^2.0.0",
+    "eslint": "^10.13.0",
+    "semantic-release": "^25.0.9",
+    "vitest": "^4.1.12"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "lint": "eslint ."
+  }
+}
