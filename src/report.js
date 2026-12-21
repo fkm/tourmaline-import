@@ -17,7 +17,8 @@ import { diffSnapshots, mergeSnapshot } from './compare.js';
 // counts; the details come last.
 
 // 5: the placeholder warnings follow what the sync keeps from the database.
-export const REPORT_VERSION = 5;
+// 6: `belongsTo` is a list of archive keys.
+export const REPORT_VERSION = 6;
 
 const LABELS = {
 	authorKey: 'author',

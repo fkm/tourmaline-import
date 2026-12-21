@@ -159,6 +159,14 @@ beforeAll(() => {
 	file('CC0/hm08-mh_system_CC0/assets/hair/short02/short02.mhclo', MHCLO('cccc-1'));
 	file('CC0/hm08-mh_system_CC0/assets/hair/short02/materials/bogdan_brown.mhmat', 'name brown\ndiffuseTexture short02_brown.png\n');
 	file('CC0/hm08-mh_system_CC0/assets/hair/short02/materials/short02_brown.png', 'png2');
+	// Eye colours: shared by the meshes of their type, in both copies.
+	file('CC0/hm08-mh_system_CC0/assets/eyes/high-poly/high-poly.mhclo', MHCLO('dddd-1'));
+	file('CC0/hm08-mh_system_CC0/assets/eyes/low-poly/low-poly.mhclo', MHCLO('dddd-2'));
+	file('CC0/hm08-mh_system_CC0/assets/eyes/materials/blue.mhmat', 'name blue\n');
+	file('CC0/hm08-mh_system_CC0/assets/eyes/materials/green.mhmat', 'name green\n');
+	file('CC0/legacy-mh_system_CC0/eyes/high-poly/high-poly.mhclo', MHCLO('dddd-1'));
+	file('CC0/legacy-mh_system_CC0/eyes/materials/blue.mhmat', 'name blue\n');
+
 	// A pack of withdrawn assets: two placeholders with identical bytes, and an
 	// intact asset by a withheld author.
 	file('CC-BY/legacy-gone_pk_CC-by/monster/sorry.mhclo', 'sorry');
@@ -354,13 +362,30 @@ describe('planArchives', () => {
 
 	it('splits a community material off its core asset and links it', () => {
 		let material = plan.assets.find(asset => asset.nid === '1937');
-		let parent = plan.assets.find(asset => asset.archiveKey === material.belongsTo);
+		let parent = plan.assets.find(asset => asset.archiveKey === material.belongsTo[0]);
 
+		expect(material.belongsTo).toHaveLength(1);
 		expect(material).toMatchObject({ nid: '1937', authorKey: 'name:bogdan666', legacyCreated: null, core: false });
 		expect(parent.files.map(file => file.name).sort()).toEqual(['short02.mhclo', 'short02.mhclo', 'short02.png']);
 		expect(parent).toMatchObject({ authorKey: MAKEHUMAN, core: true });
 		expect(parent.tags).toContain(CORE_TAG);
 		expect(parent.files.find(file => file.name === 'short02.png').role).toBe('render');
+	});
+
+	it('links a material of a type-level materials folder to every asset of the type in its copy', () => {
+		let meshes = plan.assets.filter(asset => asset.type === 'eyes');
+		let materials = plan.assets.filter(asset => asset.type === 'material' && asset.files.some(file => /^(blue|green)\.mhmat$/.test(file.name)));
+
+		expect(meshes).toHaveLength(2);
+		expect(materials).toHaveLength(2);
+
+		for (let material of materials) {
+			expect(material.belongsTo).toEqual(meshes.map(mesh => mesh.archiveKey).sort());
+		}
+	});
+
+	it('gives every other asset an empty list', () => {
+		expect(byTitle('Elvs Grump Hair').belongsTo).toEqual([]);
 	});
 
 	it('makes one set per distinct pack, with its README and demo picture', () => {

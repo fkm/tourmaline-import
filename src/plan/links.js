@@ -59,20 +59,34 @@ export function declaredUuid(file) {
 }
 
 /**
- * BELONGS_TO from the folder a material was split off: sets `belongsTo` (an
- * archive key) on the materials that have one.
+ * BELONGS_TO from where a material was split off: sets `belongsTo` (a sorted
+ * array of archive keys, empty for none) on every asset. A material split off
+ * an asset belongs to it; one from a type-level `materials/` folder belongs
+ * to every asset of that type in the same copy (the eye colours to each eye
+ * mesh).
  *
  * @param {object[]} assets - The planned assets, with their `units`
  * @param {Map<string, object>} assetOfUnit - Unit id to asset
  */
 export function linkMaterials(assets, assetOfUnit) {
-	for (let asset of assets.filter(asset => asset.type === 'material')) {
-		let parentUnit = asset.units.map(unit => unit.parentUnit).find(Boolean);
-		let parent = parentUnit && assetOfUnit.get(parentUnit.id);
+	for (let asset of assets) {
+		let parents = new Set();
 
-		if (parent && parent !== asset) {
-			asset.belongsTo = parent.archiveKey;
+		for (let unit of asset.type === 'material' ? asset.units : []) {
+			if (unit.parentUnit) {
+				parents.add(assetOfUnit.get(unit.parentUnit.id));
+			}
+
+			if (unit.belongsToType) {
+				assets
+					.filter(other => other.type === unit.belongsToType && other.units.some(sibling => sibling.copy === unit.copy))
+					.forEach(other => parents.add(other));
+			}
 		}
+
+		parents.delete(asset);
+		parents.delete(undefined);
+		asset.belongsTo = [...parents].map(parent => parent.archiveKey).sort();
 	}
 }
 

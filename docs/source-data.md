@@ -361,7 +361,13 @@ detail page only.
 
 * In the archives, the `hm08-` copies keep a material in its parent's folder.
   The `legacy-` copies give it a folder of its own.
-* The sync links a material to its parent from the folder it lies in.
+* The system packs also keep materials a whole type shares in a
+  `materials/` folder of the type itself, such as the eye colours in
+  `eyes/materials/`, next to the meshes `eyes/high-poly/` and
+  `eyes/low-poly/`.
+* The sync links a material to its parent from the folder it lies in, and a
+  shared one to every asset of its type in the same copy: a material may
+  belong to several assets.
 * The legacy import adds `belongs_to` where that gives none
   ([import.md](import.md#filling)).
 

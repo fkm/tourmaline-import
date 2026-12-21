@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // Local Dependencies
 import { emptyState } from '../../src/compare.js';
 import { defaultName, mirrorFiles, openMirror } from '../../src/legacy/mirror.js';
-import { authorKeyOf, descriptionOf, fillAsset, legacyType, planLegacy, roleOf } from '../../src/legacy/plan.js';
+import { authorKeyOf, coreResolver, descriptionOf, fillAsset, legacyType, planLegacy, roleOf } from '../../src/legacy/plan.js';
 import { buildLegacyReport, renderLegacySummary } from '../../src/legacy/report.js';
 
 
@@ -139,11 +139,34 @@ describe('the fields', () => {
 		expect(filled).toEqual([]);
 	});
 
+	it('resolves a core path to the one core asset with files in that folder of a system pack', () => {
+		let core = (authorKey, ...paths) => ({ authorKey, type: 'hair', files: paths.map(path => ({ path })) });
+		let keyOfCore = coreResolver(new Map([
+			['hat', core('makehuman', 'CC0/hm08-mh_system_CC0/assets/hair/Long01/long01.mhclo', 'CC0/legacy-mh_system_CC0/hair/long01/long01.mhclo')],
+			['hat-brown', { ...core('makehuman', 'CC0/hm08-mh_system_CC0/assets/hair/long01/brown.mhmat'), type: 'material' }],
+			['eyes-high', core('makehuman', 'CC0/hm08-mh_system_CC0/assets/eyes/high-poly/high-poly.mhclo')],
+			['twin-a', core('makehuman', 'CC0/hm08-mh_system_CC0/assets/hair/twin/a.mhclo')],
+			['twin-b', core('makehuman', 'CC0/hm08-mh_system_CC0/assets/hair/twin/b.mhclo')],
+			['other', core('name:elv', 'CC0/hm08-mh_system_CC0/assets/hair/mine/mine.mhclo')],
+		]));
+
+		expect(keyOfCore('hair/long01')).toBe('hat');
+		expect(keyOfCore('Eyes/High-Poly')).toBe('eyes-high');
+		expect(keyOfCore('hair/twin')).toBe(null);
+		expect(keyOfCore('hair/mine')).toBe(null);
+		expect(keyOfCore('hair/none')).toBe(null);
+		expect(keyOfCore(null)).toBe(null);
+
+		let { snapshot } = fillAsset({ title: 'Mat', tags: [], belongsTo: [] }, { title: 'Mat', belongs_to: { belongs_to_core_asset: 'hair/long01' } }, { keyOfNid: () => null, keyOfCore, withheldAuthors: new Set() });
+
+		expect(snapshot).toMatchObject({ coreAsset: 'hair/long01', belongsTo: ['hat'] });
+	});
+
 	it('fills what is empty or a placeholder, and nothing else', () => {
-		let db = { title: 'Eyelashes in1', description: 'From the archive', authorKey: 'makehuman', legacyCreated: null, tags: ['MakeHuman core'], belongsTo: null, placeholders: ['author', 'title'] };
+		let db = { title: 'Eyelashes in1', description: 'From the archive', authorKey: 'makehuman', legacyCreated: null, tags: ['MakeHuman core'], belongsTo: [], placeholders: ['author', 'title'] };
 		let { snapshot, filled } = fillAsset(db, { ...entries[1], belongs_to: { belongs_to_id: 9 } }, { keyOfNid: nid => (nid === '9' ? 'nid:9' : null), withheldAuthors: new Set() });
 
-		expect(snapshot).toMatchObject({ title: 'Eyelid skin thinning', authorKey: 'name:jujube', description: 'From the archive', legacyCreated: '2020-01-02', legacyCompatibility: '1.1.x', belongsTo: 'nid:9', placeholders: [] });
+		expect(snapshot).toMatchObject({ title: 'Eyelid skin thinning', authorKey: 'name:jujube', description: 'From the archive', legacyCreated: '2020-01-02', legacyCompatibility: '1.1.x', belongsTo: ['nid:9'], placeholders: [] });
 		expect(snapshot.tags).toEqual(['Facial detail', 'MakeHuman core']);
 		expect(filled).toEqual(['title', 'author', 'legacyCreated', 'legacyChanged', 'legacyCompatibility', 'belongsTo', 'tag']);
 	});
@@ -173,7 +196,7 @@ describe('planLegacy', () => {
 			missingReferences: [],
 			placeholders: ['author', 'title'],
 			tags: [],
-			belongsTo: null,
+			belongsTo: [],
 			uses: [],
 			files: [{ path: 'CC0/p/eyelashes_in1.target', name: 'eyelashes_in1.target', role: 'target', format: 'MH2', hash: 'h' }],
 		});
@@ -213,7 +236,7 @@ describe('planLegacy', () => {
 		expect(byKey.get('asset nid:2').archive.files.map(stored => stored.path)).toEqual(['legacy/2/long hair.mhclo', 'legacy/2/long.obj', 'legacy/2/long.png']);
 		expect(byKey.get('asset nid:2').ops.map(op => op.op)).toEqual(['add', 'add', 'add']);
 		// A material belongs to the asset it names, also one added in the same run.
-		expect(byKey.get('asset nid:7').archive.belongsTo).toBe('nid:2');
+		expect(byKey.get('asset nid:7').archive.belongsTo).toEqual(['nid:2']);
 		// The same .mhmat with another texture is another asset.
 		expect(byKey.get('asset nid:8')).toMatchObject({ action: 'create', archive: { title: 'Suit blue' } });
 	});
@@ -289,7 +312,7 @@ describe('planLegacy: UUIDs and the uses of models', () => {
 		missingReferences: [],
 		placeholders: [],
 		tags: [],
-		belongsTo: null,
+		belongsTo: [],
 		uses: [],
 		files,
 		...rest,

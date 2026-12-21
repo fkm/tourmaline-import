@@ -13,7 +13,8 @@ import { describeRow } from '../report.js';
 // that legacy-apply applies whole or not at all. Pure.
 
 // 3: an in-catalog skip names its holder.
-export const LEGACY_REPORT_VERSION = 3;
+// 4: `belongsTo` is a list of archive keys.
+export const LEGACY_REPORT_VERSION = 4;
 
 const code = text => `\`${String(text).replace(/`/g, '\'')}\``;
 const cell = text => String(text ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');

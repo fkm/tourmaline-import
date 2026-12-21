@@ -130,6 +130,40 @@ export function authorKeyOf(username) {
 export const descriptionOf = value => text(String(value ?? '').replace(/<!--.*?-->/gs, ''));
 
 /**
+ * Resolves the core path of a legacy entry (`hair/long01`: type folder and
+ * asset folder, in any case) to the core asset with files in such a folder of
+ * a system pack. Materials do not count, so a core asset's own material in
+ * its folder leaves it unambiguous. Several such assets, or none, resolve to
+ * nothing.
+ *
+ * @param {Map<string, object>} assets - The database's asset snapshots
+ * @returns {(path: string) => string|null} The asset's key
+ */
+export function coreResolver(assets) {
+	let index = new Map();
+
+	for (let [key, asset] of assets) {
+		for (let file of asset.authorKey === MAKEHUMAN && asset.type !== 'material' ? asset.files : []) {
+			let parts = lower(file.path).split('/');
+
+			if (parts[1]?.includes('mh_system')) {
+				for (let start = 2; start < parts.length - 1; start++) {
+					let folder = parts.slice(start, -1).join('/');
+
+					index.set(folder, new Set([...index.get(folder) ?? [], key]));
+				}
+			}
+		}
+	}
+
+	return path => {
+		let keys = index.get(lower(String(path ?? '').trim().replace(/^\/+|\/+$/g, '')));
+
+		return keys?.size === 1 ? [...keys][0] : null;
+	};
+}
+
+/**
  * What an entry gives an asset that lacks it: the fields the archives leave
  * empty, the placeholders the sync made up, the category as a tag.
  *
@@ -137,11 +171,12 @@ export const descriptionOf = value => text(String(value ?? '').replace(/<!--.*?-
  * @param {object} entry - Its entry of assets.json
  * @param {object} context
  * @param {(nid: string) => string|null} context.keyOfNid - The key of the asset with a nid
+ * @param {(path: string) => string|null} [context.keyOfCore] - The key of the core asset a core path names
  * @param {Map<string, string>|Set<string>} context.withheldAuthors - Author keys to leave out
  * @param {string} [context.key] - The asset's own key, so it belongs to no other self
  * @returns {{ snapshot: object, filled: string[] }} The asset as it is to be, and what was filled
  */
-export function fillAsset(db, entry, { keyOfNid, withheldAuthors, key }) {
+export function fillAsset(db, entry, { keyOfNid, keyOfCore = () => null, withheldAuthors, key }) {
 	let next = { ...db };
 	let filled = [];
 	let placeholders = new Set(db.placeholders ?? []);
@@ -177,10 +212,9 @@ export function fillAsset(db, entry, { keyOfNid, withheldAuthors, key }) {
 	fill('coreAsset', entry.belongs_to?.belongs_to_core_asset ?? null);
 
 	let parent = entry.belongs_to?.belongs_to_id ? keyOfNid(String(entry.belongs_to.belongs_to_id)) : null;
+	let core = keyOfCore(entry.belongs_to?.belongs_to_core_asset);
 
-	if (parent !== key) {
-		fill('belongsTo', parent);
-	}
+	fill('belongsTo', sorted(new Set([parent, core].filter(parent => parent && parent !== key))));
 
 	let category = String(entry.category ?? '').trim();
 
@@ -350,6 +384,7 @@ export async function planLegacy({ entries, state, mirror, mapping, rolesFor, ha
 
 	let keyOf = new Map([...keyOfStoredNid, ...adds.map(add => [add.nid, `nid:${add.nid}`])]);
 	let keyOfNid = nid => keyOf.get(String(nid)) ?? null;
+	let keyOfCore = coreResolver(state.asset);
 	let rows = [];
 	let filled = {};
 	let count = fields => fields.forEach(field => (filled[field] = (filled[field] ?? 0) + 1));
@@ -367,7 +402,7 @@ export async function planLegacy({ entries, state, mirror, mapping, rolesFor, ha
 			continue;
 		}
 
-		let { snapshot, filled: fields } = fillAsset(db, entry, { keyOfNid, withheldAuthors, key });
+		let { snapshot, filled: fields } = fillAsset(db, entry, { keyOfNid, keyOfCore, withheldAuthors, key });
 		let local = new Map(mirrorFiles(mirror, db.nid, entry).files.map(file => [file.name, file.path]));
 		let mhm = [];
 
@@ -402,11 +437,11 @@ export async function planLegacy({ entries, state, mirror, mapping, rolesFor, ha
 			missingReferences: [],
 			placeholders: author ? [] : ['author'],
 			tags: [],
-			belongsTo: null,
+			belongsTo: [],
 			uses: [],
 			files: planned.map(({ source, ...file }) => file),
 		};
-		let { snapshot } = fillAsset(base, entry, { keyOfNid, withheldAuthors, key: `nid:${nid}` });
+		let { snapshot } = fillAsset(base, entry, { keyOfNid, keyOfCore, withheldAuthors, key: `nid:${nid}` });
 
 		authorsUsed.add(snapshot.authorKey);
 		assets.push({ key: `nid:${nid}`, db: null, snapshot, fields: [], mhm: planned.filter(file => file.role === 'mhm').map(file => file.source), own: true, sources: Object.fromEntries(planned.map(file => [file.path, file.source])) });
