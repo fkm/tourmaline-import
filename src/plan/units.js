@@ -113,7 +113,8 @@ function unitsOfLooseFiles(files, typeHint, siblings) {
 }
 
 // The materials of a type-level `materials/` folder, one per .mhmat. The key
-// carries the type, since `blue` alone says little.
+// carries the type, since `blue` alone says little. `belongsToType` makes it
+// belong to every asset of that type in its copy (see linkMaterials()).
 function sharedMaterials(dir, type) {
 	let files = walk(dir);
 
@@ -124,6 +125,7 @@ function sharedMaterials(dir, type) {
 		return {
 			key: `${type ?? 'shared'}_${key}`,
 			typeHint: 'material',
+			belongsToType: type,
 			files: files.filter(file => lower(stem(file)) === key || textures.has(fileNameOf(file))),
 		};
 	});

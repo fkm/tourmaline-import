@@ -6,7 +6,7 @@ import { applyMoves, compareEntities, compareStates, diffFiles, emptyState, find
 
 
 const file = (path, hash = 'h1', rest = {}) => ({ path, name: path.split('/').pop(), role: 'obj', format: 'MH2', hash, ...rest });
-const asset = (changes = {}) => ({ title: 'Hat', type: 'clothes', license: 'CC0', authorKey: 'name:elv', tags: ['a'], belongsTo: null, uses: [], placeholders: [], files: [file('p/hat.obj')], ...changes });
+const asset = (changes = {}) => ({ title: 'Hat', type: 'clothes', license: 'CC0', authorKey: 'name:elv', tags: ['a'], belongsTo: [], uses: [], placeholders: [], files: [file('p/hat.obj')], ...changes });
 const main = (path, hash) => file(path, hash, { role: 'mhclo' });
 const hash = async path => `hash:${path}`;
 
@@ -78,10 +78,10 @@ describe('compareEntities', () => {
 
 describe('mergeSnapshot', () => {
 	it('keeps a stored value where the archive gives none, and takes the archive\'s where it gives one', () => {
-		let db = asset({ description: 'Legacy text', legacyCreated: '2020-01-01', belongsTo: 'nid:5', nid: '7' });
-		let merged = mergeSnapshot('asset', db, asset({ description: null, legacyCreated: null, belongsTo: null, nid: null, license: 'CC_BY' }));
+		let db = asset({ description: 'Legacy text', legacyCreated: '2020-01-01', belongsTo: ['nid:5'], nid: '7' });
+		let merged = mergeSnapshot('asset', db, asset({ description: null, legacyCreated: null, belongsTo: [], nid: null, license: 'CC_BY' }));
 
-		expect(merged).toMatchObject({ description: 'Legacy text', legacyCreated: '2020-01-01', belongsTo: 'nid:5', license: 'CC_BY' });
+		expect(merged).toMatchObject({ description: 'Legacy text', legacyCreated: '2020-01-01', belongsTo: ['nid:5'], license: 'CC_BY' });
 		// The nid is the key: it follows the archive.
 		expect(merged.nid).toBe(null);
 		expect(mergeSnapshot('asset', db, asset({ description: 'Archive text' })).description).toBe('Archive text');
@@ -148,14 +148,14 @@ describe('applyMoves', () => {
 		let state = emptyState();
 
 		state.asset.set('old', asset());
-		state.asset.set('material', asset({ belongsTo: 'old' }));
+		state.asset.set('material', asset({ belongsTo: ['old', 'other'] }));
 		state.asset.set('model', asset({ uses: [{ key: 'old', weight: null }] }));
 		state.set.set('pack:x', { members: ['material', 'old'] });
 
 		let moved = applyMoves(state, new Map([['new', 'old']]));
 
 		expect([...moved.asset.keys()]).toEqual(['new', 'material', 'model']);
-		expect(moved.asset.get('material').belongsTo).toBe('new');
+		expect(moved.asset.get('material').belongsTo).toEqual(['new', 'other']);
 		expect(moved.asset.get('model').uses).toEqual([{ key: 'new', weight: null }]);
 		expect(moved.set.get('pack:x').members).toEqual(['material', 'new']);
 		expect(moved.movedFrom).toEqual(new Map([['new', 'old']]));
@@ -177,7 +177,7 @@ describe('the takeover of a legacy asset', () => {
 		legacyCompatibility: '1.1.x',
 		legacyCreated: '2020-01-01',
 		tags: ['Hat/Helmet'],
-		belongsTo: 'nid:9',
+		belongsTo: ['nid:9'],
 		uses: [{ key: 'nid:2', weight: null }],
 		files: [legacyFile('hat.mhclo', 'mhclo', 'aaaa'), legacyFile('hat.obj', 'obj'), legacyFile('hat.png', 'thumb')],
 	});
@@ -214,7 +214,7 @@ describe('the takeover of a legacy asset', () => {
 		expect(hat.map(row => [row.key, row.action, row.from ?? null])).toEqual([['nid:5', 'update', null]]);
 		expect(hat[0].archive).toMatchObject({ verified: true, title: 'Hat', license: 'CC0', authorKey: 'name:elv', nid: '5', uses: [], files: [{ uuid: 'bbbb' }, { uuid: null }] });
 		// Where the archive gives nothing the stored value stays; lists only grow.
-		expect(hat[0].archive).toMatchObject({ description: 'Legacy text', legacyCompatibility: '1.1.x', legacyCreated: '2020-01-01', belongsTo: 'nid:9', tags: ['Hat/Helmet', 'MakeHuman core'] });
+		expect(hat[0].archive).toMatchObject({ description: 'Legacy text', legacyCompatibility: '1.1.x', legacyCreated: '2020-01-01', belongsTo: ['nid:9'], tags: ['Hat/Helmet', 'MakeHuman core'] });
 		// The archive's files replace the legacy ones.
 		expect(hat[0].ops.map(op => [op.op, op.path ?? op.file.path])).toEqual([
 			['remove', 'legacy/5/hat.mhclo'],

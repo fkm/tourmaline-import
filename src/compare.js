@@ -133,7 +133,7 @@ export async function stateOfPlan(plan, hash, makehuman, validate = async () => 
 			missingReferences: asset.missingReferences ?? [],
 			placeholders: sorted(asset.placeholders ?? []),
 			tags: sorted(asset.tags),
-			belongsTo: asset.belongsTo ?? null,
+			belongsTo: sorted(asset.belongsTo ?? []),
 			uses: (asset.uses ?? []).map(use => ({ key: use.archiveKey, weight: use.weight })).sort(byKey),
 			files,
 		});
@@ -259,7 +259,7 @@ export function applyMoves(state, moves) {
 	for (let [old, snapshot] of state.asset) {
 		assets.set(key(old), {
 			...snapshot,
-			belongsTo: snapshot.belongsTo && key(snapshot.belongsTo),
+			belongsTo: sorted(snapshot.belongsTo.map(key)),
 			uses: snapshot.uses.map(use => ({ ...use, key: key(use.key) })).sort(byKey),
 		});
 	}
@@ -398,7 +398,7 @@ const GROWING = { asset: ['tags'], set: ['tags', 'members'] };
 // The fields a placeholder may fill, by the name in `placeholders`.
 const PLACEHOLDER_FIELDS = { title: 'title', author: 'authorKey' };
 
-const empty = value => value === null || value === undefined || value === '';
+const empty = value => value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
 
 /**
  * What a sync makes of a stored entity: the archive's values, except where

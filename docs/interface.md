@@ -33,7 +33,7 @@ is its archive key, else `nid:<nid>` or `id:<id>`; a tag's is its label.
 |---|---|
 | author | `name`, `uid`, `verified` |
 | tag | `label` |
-| asset | `title`, `description`, `type`, `license`, `nid`, `verified`, `authorKey`, `legacyCompatibility`, `legacyCreated`, `legacyChanged` (the dates as `YYYY-MM-DD`), `coreAsset`, `missingReferences`, `placeholders` (sorted), `tags` (sorted), `belongsTo`, `uses` (`{ key, weight }`, sorted by key), `files` |
+| asset | `title`, `description`, `type`, `license`, `nid`, `verified`, `authorKey`, `legacyCompatibility`, `legacyCreated`, `legacyChanged` (the dates as `YYYY-MM-DD`), `coreAsset`, `missingReferences`, `placeholders` (sorted), `tags` (sorted), `belongsTo` (the archive keys of the assets a material belongs to, sorted, `[]` for none), `uses` (`{ key, weight }`, sorted by key), `files` |
 | file | `path` (the archive path, or `id:<id>` for an upload), `name`, `role`, `format`, `hash` (SHA-256), `uuid` |
 | set | `title`, `description`, `authorKey`, `members` (sorted keys), `tags` (sorted), `picture` (boolean), `verified` |
 

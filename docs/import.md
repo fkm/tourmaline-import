@@ -296,7 +296,11 @@ catalog cannot rehearse what production gets.
      (`docs/domain-model.md` in tourmaline-devops).
 5. **Links**, in passes after all assets exist, so the order of the packs does
    not matter:
-   * `BELONGS_TO` for materials, from the folder the material lies in;
+   * `BELONGS_TO` for materials, a list per material: the asset whose folder
+     the material was split off, and, for a material of a type-level
+     `materials/` folder (MakeHuman's eye colours), every asset of that type
+     in the same copy (each eye colour belongs to both "Eyes high-poly" and
+     "Eyes low-poly");
    * `USES` for models, with target weights and the list of unresolved names
      (`docs/domain-model.md` in tourmaline-devops), resolved against the whole
      catalog ([Resolving models](#resolving-models));
@@ -417,9 +421,14 @@ it, gets from its entry what it lacks:
 | `legacyCreated`, `legacyChanged` | `created`, `changed` | there is none |
 | `legacyCompatibility` | `compatibility` | there is none |
 | a tag | `category` | the asset does not have it |
-| `BELONGS_TO` | `belongs_to`, the asset with that `nid` | the asset belongs to none |
-| `coreAsset` | `belongs_to_core_asset` | there is none |
+| `BELONGS_TO` | `belongs_to`: the asset with that `nid`, and the core asset `belongs_to_core_asset` names (below) | the asset belongs to none |
+| `coreAsset` | `belongs_to_core_asset`, as it is | there is none |
 | the author's `uid` | `uid` | the author has none |
+
+A core path (`hair/long01`: type folder and asset folder, in any case) names
+the core asset, `core-assets` or MakeHuman, with files in such a folder of a
+system pack (`...mh_system...`, either copy). Exactly one such asset is a
+parent; none or several are no link, and `coreAsset` keeps the path either way.
 
 The type, licence and files of an asset the archives hold are never touched:
 they are the archives'. An author named in `assets.json` is the same author
