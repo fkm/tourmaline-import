@@ -41,6 +41,10 @@ jobs:
           echo "//npm.pkg.github.com/:_authToken=$JASPER_TOKEN" > "$RUNNER_TEMP/npmrc"
           NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm ci
 
+      # A version whose tests fail is never tagged.
+      - name: Test
+        run: npm test
+
       # GitHub now and then rejects semantic-release's push of
       # refs/notes/semantic-release-<tag>, seconds after the tag push, and
       # semantic-release then stops before publishing (fkm/jasper-pilot#356).
