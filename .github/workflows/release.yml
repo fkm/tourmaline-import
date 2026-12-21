@@ -1,15 +1,77 @@
+# A copy of fkm/jasper-pilot/.github/workflows/release.yml in library mode.
+# This repository is public and jasper-pilot private, and GitHub lets a
+# public repository call no reusable workflow of a private one. Keep it in
+# step with that file.
 name: Release
 on: workflow_dispatch
 
 jobs:
   release:
+    runs-on: ubuntu-latest
     permissions:
       contents: write        # push version commit + tag, create GitHub release
       packages: write        # publish to GitHub Packages
       issues: write          # semantic-release comments on released issues
       pull-requests: write   # ...and PRs
-    uses: fkm/jasper-pilot/.github/workflows/release.yml@master
-    with:
-      library: true
-    secrets:
-      BWS_ACCESS_TOKEN: ${{ secrets.BWS_ACCESS_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Sets masked environment variables for the steps that follow.
+      - name: Fetch secrets
+        uses: bitwarden/sm-action@v3.0.1
+        with:
+          access_token: ${{ secrets.BWS_ACCESS_TOKEN }}
+          secrets: |
+            0d8726bb-8171-4891-abfd-b51c001040f7 > JASPER_TOKEN
+
+      # The read-only token is configured only for this step, through a
+      # throwaway user config, so @semantic-release/npm publishes with
+      # NPM_TOKEN rather than with it.
+      - name: Install dependencies
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=$JASPER_TOKEN" > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm ci
+
+      # GitHub now and then rejects semantic-release's push of
+      # refs/notes/semantic-release-<tag>, seconds after the tag push, and
+      # semantic-release then stops before publishing (fkm/jasper-pilot#356).
+      # This git wrapper retries that push and lets a last failure pass: the
+      # note only records the default channel, which semantic-release assumes
+      # when a note is missing. Other git calls go straight through.
+      - name: Retry notes push
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          { echo '#!/bin/bash'; echo "git=$(command -v git)"; cat <<'EOF'; } > "$RUNNER_TEMP/bin/git"
+          [[ $1 == push && ${*: -1} == refs/notes/semantic-release-* ]] || exec "$git" "$@"
+          for delay in 5 15 30; do
+            "$git" "$@" && exit 0
+            echo "Push of ${*: -1} rejected, retrying in $delay s" >> "$GITHUB_STEP_SUMMARY"
+            sleep "$delay"
+          done
+          "$git" "$@" || echo "Released without ${*: -1}" >> "$GITHUB_STEP_SUMMARY"
+          EOF
+          chmod +x "$RUNNER_TEMP/bin/git"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Release
+        run: npx --no-install semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The package is @fkm/<repository>; the API takes it unscoped.
+      - name: Delete old versions
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: ${{ github.event.repository.name }}
+          package-type: npm
+          min-versions-to-keep: 10

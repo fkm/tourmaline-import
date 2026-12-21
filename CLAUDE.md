@@ -53,6 +53,9 @@ these patterns is not importable.
   `npm run lists`, never by hand.
 * **Releases:** Conventional Commits drive semantic-release. The backend bumps
   the dependency afterwards.
+* **`release.yml` is a copy** of `jasper-pilot`'s reusable one in library
+  mode, since a public repository cannot call a private one's workflow. Keep
+  it in step with that file.
 
 ## Verification
 
