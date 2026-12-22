@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1](https://github.com/fkm/tourmaline-import/compare/v2.0.0...v2.0.1) (2026-12-22)
+
+### Bug Fixes
+
+* keep the legacy import inside the download ([#8](https://github.com/fkm/tourmaline-import/issues/8)) ([9cd80d2](https://github.com/fkm/tourmaline-import/commit/9cd80d2583cbfd69a81b5577442a479027e78109)), closes [fkm/jasper-pilot#538](https://github.com/fkm/jasper-pilot/issues/538) [fkm/jasper-pilot#546](https://github.com/fkm/jasper-pilot/issues/546)
+
 ## [2.0.0](https://github.com/fkm/tourmaline-import/compare/v1.0.0...v2.0.0) (2026-12-21)
 
 ### ⚠ BREAKING CHANGES
