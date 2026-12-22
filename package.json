@@ -34,7 +34,7 @@
     "yauzl": "^3.4.0"
   },
   "devDependencies": {
-    "@fkm/jasper-tooling": "^2.0.0",
+    "@fkm/jasper-tooling": "^3.0.0",
     "eslint": "^10.13.0",
     "semantic-release": "^25.0.9",
     "vitest": "^4.1.12"
