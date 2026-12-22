@@ -1,6 +1,6 @@
 // Node Dependencies
 import { existsSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, join, resolve, sep } from 'node:path';
 
 
 //  __  __ _
@@ -64,6 +64,7 @@ export function openMirror(dir, assetsJsonSha256) {
  * @param {object} entry - The entry of assets.json
  * @returns {{ complete: boolean, files: { key: string, name: string, path: string }[], missing: string[] }}
  *   `complete` is false when the download never finished the entry
+ * @throws {Error} When a file's name leads outside the entry's folder
  */
 export function mirrorFiles(mirror, nid, entry) {
 	let folder = join(mirror.dir, 'data', String(nid));
@@ -85,12 +86,23 @@ export function mirrorFiles(mirror, nid, entry) {
 
 		let local = Object.hasOwn(exception, 'local') ? exception.local : `files/${defaultName(url)}`;
 
-		if (local === null || !existsSync(join(folder, local))) {
+		if (local === null) {
 			missing.push(key);
 			continue;
 		}
 
-		files.push({ key, name: basename(local), path: join(folder, local) });
+		let path = join(folder, local);
+
+		if (!resolve(path).startsWith(resolve(folder) + sep)) {
+			throw new Error(`${nid} ${key}: ${local} lands outside the entry's folder`);
+		}
+
+		if (!existsSync(path)) {
+			missing.push(key);
+			continue;
+		}
+
+		files.push({ key, name: basename(local), path });
 	}
 
 	return { complete: true, files, missing };

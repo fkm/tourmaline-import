@@ -108,6 +108,15 @@ describe('the download', () => {
 		expect(mirrorFiles(mirror, '2', entries[2]).files.map(found => found.name)).toEqual(['long hair.mhclo', 'long.obj', 'long.png']);
 		expect(mirrorFiles(mirror, '5', entries[5])).toEqual({ complete: false, files: [], missing: ['file'] });
 	});
+
+	it('refuses a name that leads outside the entry\'s folder', () => {
+		let mirror = openMirror(root, 'a'.repeat(64));
+		let byUrl = { files: { file: 'http://x/targets/1/%2e%2e%2f%2e%2e%2f2%2ffiles%2flong.obj' } };
+		let byDiscrepancy = { ...mirror, discrepancies: { entries: { 1: { files: { file: { local: '../2/files/long.obj' } } } } } };
+
+		expect(() => mirrorFiles(mirror, '1', byUrl)).toThrow(/outside/);
+		expect(() => mirrorFiles(byDiscrepancy, '1', entries[1])).toThrow(/outside/);
+	});
 });
 
 describe('the fields', () => {

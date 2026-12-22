@@ -27,7 +27,7 @@ jobs:
 
       # Sets masked environment variables for the steps that follow.
       - name: Fetch secrets
-        uses: bitwarden/sm-action@v3.0.1
+        uses: bitwarden/sm-action@1238aae8fc64b212641190a9227c8a734ab1a793 # v3.0.1
         with:
           access_token: ${{ secrets.BWS_ACCESS_TOKEN }}
           secrets: |
