@@ -116,6 +116,7 @@ Most packs have a manifest, in one of four formats:
 | `{"assets": [...]}` | the `hm08-` and `common-` packs, some `legacy-` | `id`, `name`, `type`, `license`, `author`, `files` (paths), optional `description` |
 | keyed by `nid` | most `legacy-` packs | an `assets.json` entry, `nid` included |
 | keyed by slug | `legacy-mh_system` | `author`, `type`, `license`, `description`, dates, `source` (`…/node/<nid>`) |
+| a single entry | not counted | one asset of the first format (`id`, `files`), or the pack's catalog fields (`descr`, `base`), read without an `id` |
 
 * Six manifests are broken JSON (`hm08-PD_Tennis_Set`,
   `legacy-Elvs_Lara_croft_set`, ...) and are salvaged entry by
