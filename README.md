@@ -29,4 +29,4 @@ It is raw ESM with no build step. Import a module by its path, for example
 
 ## License
 
-[MIT](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
+Copyright Florian Mäder - Permission granted under the [MIT license](LICENSE).
