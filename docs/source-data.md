@@ -14,11 +14,11 @@ The legacy `assets.json` gives their assets' old node ids
 * The catalog is exactly what the archives contain. About 2350 assets of
   `assets.json` are not in them ([Not in the archives](#not-in-the-archives)).
 
-The archives come from the MakeHuman 2 community repository,
-`Makehuman-2/MH2_Creator_Portal`. Its README calls it "a community asset
-repository for future uploading and sharing of Makehuman 2 Content", with
-moderation. New assets are maintained there and Tourmaline mirrors it
-(`docs/overview.md` in tourmaline-devops). Syncing it is open
+The MakeHuman 2 Creator Portal, `Makehuman-2/MH2_Creator_Portal`, is another
+repository of the same organisation, and the import does not read it. Its
+README calls it "a community asset repository for future uploading and sharing
+of Makehuman 2 Content", with moderation: it is where new assets are
+submitted. Syncing it is later work
 ([open-questions.md](open-questions.md#for-the-community-and-maintainer)).
 
 ## The archives
