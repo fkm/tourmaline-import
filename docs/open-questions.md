@@ -10,10 +10,11 @@ decided here.
   `Makehuman-2/MH2_Creator_Portal`, a moderated "community asset repository for
   future uploading and sharing of Makehuman 2 Content". Its catalog is its
   `manifest.json` ([source-data.md](source-data.md#why-the-archives)).
-  Tourmaline mirrors it rather than competing with it
-  (`docs/overview.md` in tourmaline-devops). How the portal's
-  pull requests reach the catalog is later work. The
-  community's wishes for it are open.
+  Tourmaline does not compete with it (`docs/overview.md` in
+  tourmaline-devops) and does not import from it yet. That waits until the
+  official asset repository is cleaned up; at the end of 2026 the portal is in
+  its early days and holds little. How the portal's pull requests reach the
+  catalog, and the community's wishes for it, are open.
   * Is the maintainer's announced replacement for the asset repository this
     portal?
 * **The demo archive.** A further archive holds the authors' renders and
