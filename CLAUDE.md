@@ -1,9 +1,11 @@
 # Instructions
 
 `@fkm/tourmaline-import`: plans, compares and reports the sync of Tourmaline's
-catalog with the official archives, and the legacy import. Raw ESM with no
-build step: `exports` points straight at `src/`, and the package is published
-to GitHub Packages. The backend that uses it is `tourmaline-backend`.
+catalog with the official archives, and the legacy import. With the scripts in
+`tourmaline-backend` that run it (`sync-check`, `sync-apply`, `legacy-check`,
+`legacy-apply`) it is the Tourmaline Archive Connector. Raw ESM with no build
+step: `exports` points straight at `src/`, and the package is published to
+GitHub Packages.
 
 ## Layout
 

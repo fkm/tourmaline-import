@@ -1,6 +1,7 @@
 # Interface
 
-What this package and the application that uses it agree on. The package
+The contract inside the Tourmaline Archive Connector: what this package and the
+application that uses it agree on. The package
 plans, compares and reports; it reads files and talks to GitHub, and nothing
 else. Reading and writing the database and the bucket is the caller's, which
 for Tourmaline is tourmaline-backend

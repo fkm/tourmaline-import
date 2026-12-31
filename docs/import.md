@@ -1,7 +1,7 @@
 # Import
 
-How the catalog is filled: two parts, each a check that writes a report and
-an apply that applies one report as a whole.
+How the Tourmaline Archive Connector fills the catalog: two parts, each a check
+that writes a report and an apply that applies one report as a whole.
 
 | Part | Scripts | Source | Result |
 |---|---|---|---|

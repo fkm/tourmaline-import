@@ -1,10 +1,12 @@
 # tourmaline-import
 
-The code that keeps Tourmaline's
-catalog current with the official MakeHuman 2 archives, and that adds what only
-the legacy server has. It plans, compares and reports; reading and writing the
-database is left to the application that uses it. A library, not a program:
-[docs/interface.md](docs/interface.md) says what the application supplies.
+The package of the Tourmaline Archive Connector: the code that keeps
+Tourmaline's catalog current with the official MakeHuman 2 archives, and that
+adds what only the legacy server has. It plans, compares and reports; reading
+and writing the database is left to the application that uses it. A library,
+not a program: [docs/interface.md](docs/interface.md) says what the application
+supplies. The connector is this package and the scripts in
+[tourmaline-backend](https://github.com/fkm/tourmaline-backend) that run it.
 
 ## Install
 
