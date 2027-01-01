@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.2](https://github.com/fkm/tourmaline-import/compare/v2.0.1...v2.0.2) (2027-01-01)
+
+### Bug Fixes
+
+* keep diffuse maps and pictures apart from other textures ([#12](https://github.com/fkm/tourmaline-import/issues/12)) ([81d99a4](https://github.com/fkm/tourmaline-import/commit/81d99a4e88a0d774625c07716c4f6e8ebefd2209))
+
 ## [2.0.1](https://github.com/fkm/tourmaline-import/compare/v2.0.0...v2.0.1) (2026-12-22)
 
 ### Bug Fixes
