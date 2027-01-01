@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CORE_TAG, MAKEHUMAN, planArchives } from '../../src/plan/index.js';
 import { modelReferences } from '../../src/plan/links.js';
 import { packKey, packTitle, readManifests } from '../../src/plan/packs.js';
-import { textureRoles } from '../../src/plan/roles.js';
+import { fileRoles, textureRoles } from '../../src/plan/roles.js';
 
 
 // The roles of the types these tests use, as the backend allows them.
@@ -59,6 +59,33 @@ describe('textureRoles', () => {
 			'hair_mr.png': 'metalrough',
 			'hair_spec.png': 'glossy',
 		});
+	});
+
+	it('takes a file named as diffuse and as another map for the diffuse one', () => {
+		expect(textureRoles('diffuseTexture eyebrow001.png\nbumpTexture eyebrow001.png').get('eyebrow001.png')).toBe('diffuse');
+		expect(textureRoles('bumpTexture eyebrow001.png\ndiffuseTexture eyebrow001.png').get('eyebrow001.png')).toBe('diffuse');
+	});
+});
+
+describe('fileRoles', () => {
+	it('tells a picture from the texture of the same name', () => {
+		let dir = mkdtempSync(join(tmpdir(), 'tourmaline-roles-'));
+
+		try {
+			let mhmat = join(dir, 'eyebrow001', 'eyebrow001.mhmat');
+			let texture = join(dir, 'eyebrow001', 'eyebrow001.png');
+			let picture = join(dir, 'eyebrow001.png');
+
+			mkdirSync(dirname(mhmat));
+			writeFileSync(mhmat, 'diffuseTexture eyebrow001.png');
+
+			let roles = fileRoles([mhmat, texture, picture], 'eyebrows', new Set([picture]));
+
+			expect(roles.get(texture)).toBe('diffuse');
+			expect(roles.get(picture)).toBe('render');
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
 	});
 });
 
