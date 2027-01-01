@@ -105,6 +105,9 @@ export const fileNameOf = path => lower(String(path).split(/[\\/]/).pop());
 
 /**
  * Reads the texture references of a .mhmat: file name (lowercased) to role.
+ * A file has one role. Of one that several keys name, `diffuse` counts, since
+ * the material shows nothing without it: MakeHuman 1's eyebrows name one image
+ * as both diffuse and bump map. Otherwise the last key counts.
  *
  * @param {string} text - The .mhmat
  * @returns {Map<string, string>} Texture file name to role
@@ -116,7 +119,7 @@ export function textureRoles(text) {
 		let match = /^\s*(\w+)\s+(\S.*?)\s*$/.exec(line);
 		let role = match && TEXTURE_KEYS[lower(match[1])];
 
-		if (role) {
+		if (role && roles.get(fileNameOf(match[2])) !== 'diffuse') {
 			roles.set(fileNameOf(match[2]), role);
 		}
 	}
@@ -125,12 +128,13 @@ export function textureRoles(text) {
 }
 
 /**
- * The role of each file of a unit: main files by extension, images by the
- * .mhmat that names them, the images of floors, skyboxes and litspheres as
- * `image`, the known renders as `render`, and any other image as `texture`:
- * the archives ship maps no material names (an unused normal or alpha map),
- * and a texture taken for a render would picture a UV map. Files of no known
- * kind get null.
+ * The role of each file of a unit: main files by extension, the images of
+ * floors, skyboxes and litspheres as `image`, the known renders as `render`,
+ * images by the .mhmat that names them, and any other image as `texture`: the
+ * archives ship maps no material names (an unused normal or alpha map), and a
+ * texture taken for a render would picture a UV map. A render comes before the
+ * .mhmat, which names no folder: `eyebrow001.png` is the map in the asset's
+ * folder and the picture beside it. Files of no known kind get null.
  *
  * @param {string[]} files - The unit's files
  * @param {string} type - The unit's type
@@ -161,11 +165,11 @@ export function fileRoles(files, type, renders = new Set()) {
 			return [file, 'image'];
 		}
 
-		if (textures.has(fileNameOf(file))) {
-			return [file, textures.get(fileNameOf(file))];
+		if (renders.has(file)) {
+			return [file, 'render'];
 		}
 
-		return [file, renders.has(file) ? 'render' : 'texture'];
+		return [file, textures.get(fileNameOf(file)) ?? 'texture'];
 	}));
 }
 

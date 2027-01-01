@@ -327,9 +327,9 @@ The archives list files, not roles
 |---|---|
 | `.mhclo`, `.obj`, `.mhmat`, `.mhm`, `.mhskel`, `.mhw`, `.bvh`, `.meta`, `.mhpose`, `.thumb` | the extension |
 | `.target`, `.proxy` | `target`, `proxy` |
-| an image a `.mhmat` names | by its key: `diffuse`, `normals` (`normalmap`), `bump` (`bump`, `bumpmap`), `glossy` (`specular`, `specularmap`), `ao`, `metalrough` (`metallicRoughness`), `roughness`, `metallic`, `transmission`, `displacement`, `emissive`, `litsphere` |
+| an image a `.mhmat` names | by its key: `diffuse`, `normals` (`normalmap`), `bump` (`bump`, `bumpmap`), `glossy` (`specular`, `specularmap`), `ao`, `metalrough` (`metallicRoughness`), `roughness`, `metallic`, `transmission`, `displacement`, `emissive`, `litsphere`; `diffuse` where several keys name it, as in MakeHuman 1's eyebrows |
 | the image of a floor, skybox or litsphere | `image` |
-| the image beside an asset's folder with its name, as in the system pack | `render` |
+| the image beside an asset's folder with its name, as in the system pack | `render`, even where a texture in the folder has the same name |
 | any other image | `texture`, a map no material names |
 | `*demo*.png` at a pack's root | the set's picture, not a file of an asset |
 
